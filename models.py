@@ -1,5 +1,9 @@
-from datetime import datetime
+from datetime import datetime,date,timezone
 from sqlmodel import SQLModel, Field
+
+def get_utc_now() -> datetime:
+    return datetime.now(timezone.utc).replace(tzinfo=None)
+
 
 class Category(SQLModel, table=True):
     __tablename__ = "categories"
@@ -18,16 +22,16 @@ class Content(SQLModel, table=True):
     slug: str = Field()
     category_id: int = Field(foreign_key="categories.id")
     description: str = Field()
-    poster_image: str = Field()
-    release_date: datetime = Field()
-    total_episodes: int = Field()
-    runtime: float = Field()
+    poster_image: str | None = Field(default=None)
+    release_date: date = Field()
+    total_episodes: int | None = Field(default=None)
+    runtime: str = Field()
     budget: float = Field()
     language: str = Field()
     country: str = Field()
     director: str = Field()
-    created_at: datetime = Field()
-    updated_at: datetime = Field()
+    created_at: datetime = Field(default_factory=get_utc_now,nullable=False)
+    updated_at: datetime = Field(default_factory=get_utc_now,nullable=False,sa_column_kwargs={"onupdate": get_utc_now})
 
 class AnimeCast(SQLModel, table=True):
     __tablename__ = "anime_casts"
@@ -39,8 +43,8 @@ class AnimeCast(SQLModel, table=True):
     photo: str = Field()
     character_name: str = Field()
     description: str = Field()
-    created_at: datetime = Field()
-    updated_at: datetime = Field()
+    created_at: datetime = Field(default_factory=get_utc_now, nullable=False)
+    updated_at: datetime = Field(default_factory=get_utc_now, nullable=False,sa_column_kwargs={"onupdate": get_utc_now})
 
 class Genre(SQLModel, table=True):
     __tablename__ = "genres"
@@ -49,8 +53,8 @@ class Genre(SQLModel, table=True):
     title: str = Field()
     slug: str = Field()
     description: str = Field()
-    created_at: datetime = Field()
-    update_at: datetime = Field()
+    created_at: datetime = Field(default_factory=get_utc_now, nullable=False)
+    updated_at: datetime = Field(default_factory=get_utc_now, nullable=False,sa_column_kwargs={"onupdate": get_utc_now})
 
 class Review(SQLModel, table=True):
     __tablename__="reviews"
@@ -60,8 +64,8 @@ class Review(SQLModel, table=True):
     user_id: int = Field()
     message: str = Field()
     rating: float = Field()
-    created_at: datetime = Field()
-    updated_at: datetime = Field()
+    created_at: datetime = Field(default_factory=get_utc_now, nullable=False)
+    updated_at: datetime = Field(default_factory=get_utc_now, nullable=False,sa_column_kwargs={"onupdate": get_utc_now})
 
 class User(SQLModel, table=True):
     __tablename__ = "users"
@@ -74,8 +78,8 @@ class User(SQLModel, table=True):
     password: str = Field()
     profile_image: str = Field()
     bio: str = Field()
-    created_at: datetime = Field()
-    updated_at: datetime = Field()
+    created_at: datetime = Field(default_factory=get_utc_now, nullable=False)
+    updated_at: datetime = Field(default_factory=get_utc_now, nullable=False,sa_column_kwargs={"onupdate": get_utc_now})
 
 class Menu(SQLModel, table=True):
     __tablename__ = "menus"
